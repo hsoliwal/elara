@@ -80,7 +80,8 @@ do
     esac
 done
 
-APP_HOME=$( cd "${APP_HOME:-./}" && pwd -P ) || exit
+# Resolve relative launcher paths from the working directory even when CDPATH is set.
+APP_HOME=$( CDPATH= cd "${APP_HOME:-./}" && pwd -P ) || exit
 
 APP_NAME="Gradle"
 APP_BASE_NAME=${0##*/}
